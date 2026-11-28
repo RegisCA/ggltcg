@@ -103,6 +103,10 @@ turn
 - `set_self_tussle_cost:N:not_turn_1` – This card's tussles cost N Charge, but not
 on turn 1
 
+- `channel_free_tussle` – Action (Channel): you may have 1 of your cards start a
+  tussle for free. Targets are `[attacker, defender]`, or `[attacker]` for a direct
+  attack; valid pairs are exposed as `tussle_options` on the play's ValidAction
+
 - `cannot_tussle` – This card cannot initiate tussles
 - `direct_attack` – This card may attack the opponent directly even when they
 have cards in play

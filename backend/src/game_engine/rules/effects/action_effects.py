@@ -451,6 +451,83 @@ class TwistEffect(PlayEffect):
         game_state.change_control(target, player)
 
 
+class ChannelEffect(PlayEffect):
+    """
+    Channel: "You may have 1 of your in-play cards start a tussle for free."
+
+    Targets are an ordered pair: ``[attacker]`` for a direct attack, or
+    ``[attacker, defender]``. No targets = decline the tussle. The tussle is a
+    normal tussle (same restrictions, e.g. Archer can't, 2 direct attacks per
+    turn) except that its Charge cost is not paid.
+    """
+
+    def requires_targets(self) -> bool:
+        return True
+
+    def get_max_targets(self) -> int:
+        return 2
+
+    def get_min_targets(self) -> int:
+        return 0  # "You may"
+
+    @staticmethod
+    def _engine(game_state: "GameState", game_engine: Any = None) -> Any:
+        if game_engine is not None:
+            return game_engine
+        from ...game_engine import GameEngine
+        return GameEngine(game_state)
+
+    def get_tussle_options(self, game_state: "GameState", player: Optional["Player"] = None,
+                           game_engine: Any = None) -> dict:
+        """Free tussles available: {attacker_id: [defender_id | "direct_attack", ...]}."""
+        player = player or game_state.get_active_player()
+        if player is None:
+            return {}
+        return self._engine(game_state, game_engine).get_tussle_options(player, free=True)
+
+    def get_valid_targets(self, game_state: "GameState", player: Optional["Player"] = None) -> List["Card"]:
+        """Every card that may appear in a selection: attackers and their defenders.
+
+        Which defender goes with which attacker is checked by
+        validate_target_selection.
+        """
+        options = self.get_tussle_options(game_state, player)
+        ids = list(options.keys())
+        for targets in options.values():
+            ids.extend(t for t in targets if t != "direct_attack" and t not in ids)
+        cards = [game_state.find_card_by_id(i) for i in ids]
+        return [c for c in cards if c is not None]
+
+    def validate_target_selection(self, game_state: "GameState", player: "Player",
+                                  targets: list) -> Optional[str]:
+        if not targets:
+            return None
+        if len(targets) > 2:
+            return f"{self.source_card.name} takes an attacker and at most one defender"
+        options = self.get_tussle_options(game_state, player)
+        attacker = targets[0]
+        if attacker.id not in options:
+            return f"{attacker.name} can't start a tussle right now"
+        wanted = targets[1].id if len(targets) == 2 else "direct_attack"
+        if wanted not in options[attacker.id]:
+            what = targets[1].name if len(targets) == 2 else "a direct attack"
+            return f"{attacker.name} can't tussle {what} right now"
+        return None
+
+    def apply(self, game_state: "GameState", **kwargs: Any) -> None:
+        """Start the chosen tussle without paying its cost."""
+        player: Optional["Player"] = kwargs.get("player")
+        targets = kwargs.get("targets") or []
+        if not player or not targets:
+            return
+        if self.validate_target_selection(game_state, player, targets):
+            return  # Selection no longer legal (e.g. attacker left play)
+        attacker = targets[0]
+        defender = targets[1] if len(targets) > 1 else None
+        engine = self._engine(game_state, kwargs.get("game_engine"))
+        engine.initiate_tussle(attacker, defender, player, free=True)
+
+
 class CopyEffect(PlayEffect):
     """
     Copy: "This card acts as an exact copy of a card you have in play."

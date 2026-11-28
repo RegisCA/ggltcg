@@ -684,7 +684,8 @@ class GameEngine:
     # TUSSLE SYSTEM
     # ========================================================================
     
-    def can_tussle(self, attacker: Card, defender: Optional[Card], player: Player) -> Tuple[bool, str]:
+    def can_tussle(self, attacker: Card, defender: Optional[Card], player: Player,
+                   free: bool = False) -> Tuple[bool, str]:
         """
         Check if a tussle can be initiated.
         
@@ -692,6 +693,7 @@ class GameEngine:
             attacker: Attacking card
             defender: Defending card (None for direct attack)
             player: Player initiating tussle
+            free: The tussle costs no Charge (Channel), so skip the Charge check
             
         Returns:
             Tuple of (can_tussle, reason)
@@ -716,7 +718,7 @@ class GameEngine:
                     return False, f"{attacker.name} cannot tussle"
         
         # Calculate tussle cost
-        cost = self.calculate_tussle_cost(attacker, player)
+        cost = 0 if free else self.calculate_tussle_cost(attacker, player)
         if not player.has_charge(cost):
             return False, f"Not enough Charge for tussle (need {cost}, have {player.charge})"
         
@@ -747,6 +749,35 @@ class GameEngine:
         
         return True, ""
     
+    def get_tussle_options(self, player: Player, free: bool = False) -> Dict[str, List[str]]:
+        """
+        Every tussle ``player`` could start right now, keyed by attacker ID.
+
+        Each value lists the attacker's legal targets: defender card IDs, plus
+        ``"direct_attack"`` when it may attack the opponent's hand. Attackers with
+        no legal target are omitted. ``free`` ignores the Charge cost (Channel).
+        """
+        from .rules.effects.continuous_effects import DirectAttackEffect
+
+        options: Dict[str, List[str]] = {}
+        opponent = self.game_state.get_opponent(player.player_id)
+        if opponent is None:
+            return options
+
+        for attacker in player.in_play:
+            if attacker.card_type != CardType.TOY:
+                continue
+            targets: List[str] = []
+            if not opponent.has_cards_in_play() or attacker.has_effect_type(DirectAttackEffect):
+                if self.can_tussle(attacker, None, player, free=free)[0]:
+                    targets.append("direct_attack")
+            for defender in opponent.in_play:
+                if self.can_tussle(attacker, defender, player, free=free)[0]:
+                    targets.append(defender.id)
+            if targets:
+                options[attacker.id] = targets
+        return options
+
     def calculate_tussle_cost(self, attacker: Card, player: Player) -> int:
         """
         Calculate the cost to initiate a tussle.
@@ -790,7 +821,7 @@ class GameEngine:
         return min(costs)
     
     def initiate_tussle(self, attacker: Card, defender: Optional[Card], 
-                       player: Player) -> tuple[bool, Optional[str]]:
+                       player: Player, free: bool = False) -> tuple[bool, Optional[str]]:
         """
         Initiate a tussle.
         
@@ -798,6 +829,7 @@ class GameEngine:
             attacker: Attacking card
             defender: Defending card (None for direct attack)
             player: Player initiating tussle
+            free: Start the tussle without paying its Charge cost (Channel)
             
         Returns:
             Tuple of (success, broken_from_hand_name)
@@ -805,13 +837,13 @@ class GameEngine:
             - broken_from_hand_name: Name of card broken from hand (direct attack only)
         """
         # Validate
-        can_tussle, reason = self.can_tussle(attacker, defender, player)
+        can_tussle, reason = self.can_tussle(attacker, defender, player, free=free)
         if not can_tussle:
             self.game_state.log_event(f"Cannot tussle: {reason}")
             return (False, None)
         
         # Calculate and pay cost
-        cost = self.calculate_tussle_cost(attacker, player)
+        cost = 0 if free else self.calculate_tussle_cost(attacker, player)
         if not player.spend_charge(cost):
             return (False, None)
         

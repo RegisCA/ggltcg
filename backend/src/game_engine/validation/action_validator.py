@@ -25,6 +25,7 @@ from game_engine.models.game_state import GameState
 from game_engine.models.player import Player
 from game_engine.rules.effects import EffectRegistry
 from game_engine.rules.effects.base_effect import PlayEffect, ActivatedEffect
+from game_engine.rules.effects.action_effects import ChannelEffect
 from api.schemas import ValidAction
 
 logger = logging.getLogger(__name__)
@@ -155,6 +156,33 @@ class ActionValidator:
             if alternative_cost_available:
                 desc += " or break a card"
             
+            # Channel: pick one of your cards, then what it tussles (for free)
+            channel = next(
+                (e for e in EffectRegistry.get_effects(card) if isinstance(e, ChannelEffect)),
+                None,
+            )
+            if channel is not None:
+                tussle_options = channel.get_tussle_options(
+                    self.game_state, player, game_engine=self.engine
+                )
+                if tussle_options:
+                    valid_actions.append(
+                        ValidAction(
+                            action_type="play_card",
+                            card_id=card.id,
+                            card_name=card.name,
+                            cost_charge=cost,
+                            target_options=list(tussle_options.keys()),
+                            max_targets=2,
+                            min_targets=0,
+                            tussle_options=tussle_options,
+                            alternative_cost_available=alternative_cost_available,
+                            alternative_cost_options=alternative_cost_options,
+                            description=desc + ", choose a card to tussle for free)",
+                        )
+                    )
+                continue
+
             # Special handling for cards with variable cost based on target
             # (Copy, Glue, Stomp - cost is the effective cost of the chosen target)
             if self.engine._get_variable_cost_effect(card) and target_info["target_options"]:

@@ -132,6 +132,9 @@ class EffectFactory:
             elif effect_type == "damage_all_opponent_cards":
                 effect = cls._parse_damage_all_opponent_cards(parts, source_card)
                 effects.append(effect)
+            elif effect_type == "channel_free_tussle":
+                effect = cls._parse_channel_free_tussle(parts, source_card)
+                effects.append(effect)
             elif effect_type == "opponent_lose_all_charge":
                 effect = cls._parse_opponent_lose_all_charge(parts, source_card)
                 effects.append(effect)
@@ -666,6 +669,23 @@ class EffectFactory:
         from .action_effects import CopyEffect
         return CopyEffect(source_card)
     
+    @classmethod
+    def _parse_channel_free_tussle(cls, parts: List[str], source_card: "Card") -> BaseEffect:
+        """
+        Parse a channel_free_tussle effect definition.
+
+        Format: "channel_free_tussle" (no parameters)
+
+        Channel: "You may have 1 of your in-play cards start a tussle for free."
+        """
+        if len(parts) != 1:
+            raise ValueError(
+                f"channel_free_tussle effect takes no parameters. "
+                f"Got {len(parts) - 1} parameters: {':'.join(parts)}"
+            )
+        from .action_effects import ChannelEffect
+        return ChannelEffect(source_card)
+
     @classmethod
     def _parse_alternative_cost_break_card(cls, parts: List[str], source_card: "Card") -> BaseEffect:
         """

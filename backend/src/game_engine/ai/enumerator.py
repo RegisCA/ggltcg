@@ -147,6 +147,18 @@ def _expand_action(va, game_state: "GameState") -> List[Dict[str, Any]]:
             for tid in opts
         ]
 
+    tussle_options = getattr(va, "tussle_options", None)
+    if at == "play_card" and tussle_options:
+        # Channel: [attacker, defender] pairs, or [attacker] for a direct attack
+        return [
+            _step(
+                "play_card", va.card_id, va.card_name,
+                (attacker_id,) if target == "direct_attack" else (attacker_id, target),
+            )
+            for attacker_id, targets in tussle_options.items()
+            for target in targets
+        ][:DEFAULT_MAX_TARGET_COMBOS]
+
     if at == "play_card":
         opts = va.target_options
         if not opts:

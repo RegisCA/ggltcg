@@ -15,6 +15,7 @@ from game_engine.models.player import Player
 from game_engine.models.card import Card
 from game_engine.rules.effects.continuous_effects import BallaberCostEffect
 from game_engine.rules.effects.action_effects import (
+    ChannelEffect,
     FixEffect, CopyEffect, TwistEffect, BreakTargetEffect, ReturnTargetToHandEffect,
 )
 
@@ -550,6 +551,13 @@ class ActionExecutor:
                 effect_clause = f", copied {target_names}"
             elif card.has_effect_type(TwistEffect):
                 effect_clause = f", took control of {target_names}"
+            elif card.has_effect_type(ChannelEffect):
+                attacker = name_of(targets[0])
+                effect_clause = (
+                    f", {attacker} tussled {name_of(targets[1])} for free"
+                    if len(targets) > 1
+                    else f", {attacker} direct attacked for free"
+                )
         if opponent_charge_lost and opponent_charge_lost[1] > 0:
             effect_clause += f", {opponent_charge_lost[0]} lost {opponent_charge_lost[1]} Charge"
 
@@ -639,6 +647,13 @@ class ActionExecutor:
                                 f"Invalid target: {target.name} (ID: {target.id}) is not a valid target "
                                 f"for {card.name}. Valid targets: {[t.name for t in valid_targets]}"
                             )
+
+                # Check the selection as a whole (e.g. Channel's attacker/defender pair)
+                selection_error = effect.validate_target_selection(
+                    self.game_state, player, target_kwargs.get("targets") or []
+                )
+                if selection_error:
+                    return f"Invalid targets for {card.name}: {selection_error}"
         
         return None  # All targets are valid
 

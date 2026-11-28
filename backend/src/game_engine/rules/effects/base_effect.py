@@ -281,6 +281,21 @@ class PlayEffect(BaseEffect):
         """
         return []
 
+    def validate_target_selection(
+        self, game_state: "GameState", player: "Player", targets: list
+    ) -> Optional[str]:
+        """
+        Check a chosen target list as a whole, beyond per-target validity.
+
+        Most effects only need each target to be in get_valid_targets. Effects
+        whose targets depend on each other (Channel: attacker, then that
+        attacker's tussle target) override this.
+
+        Returns:
+            An error message if the selection is invalid, None if it is valid
+        """
+        return None
+
 
 class CostModificationEffect(ContinuousEffect):
     """

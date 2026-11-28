@@ -216,3 +216,8 @@ Laundry Lad:
   trap: "Only wipes Charge the opponent BANKED; they still gain 4 at the start of their turn. Immunity (Beary, Sock Sorcerer) does NOT stop it"
   reminder: "2 Charge: 5/4/1 body. Strongest when the opponent carried Charge over. Only 1 STA"
   threat: "MEDIUM"
+
+Channel:
+  trap: "Does nothing without one of YOUR toys able to tussle. The tussle is normal (same win/loss, 2 direct attacks/turn cap) - only the Charge cost is skipped"
+  reminder: "0 Charge: a free tussle (saves 2 Charge, or 1 with Wizard). target_ids = [your attacker, defender], or [your attacker] for a direct attack"
+  threat: "MEDIUM"
