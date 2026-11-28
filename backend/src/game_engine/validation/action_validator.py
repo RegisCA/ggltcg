@@ -18,7 +18,7 @@ Key responsibilities:
 """
 
 import logging
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from game_engine.models.card import CardType
 from game_engine.models.game_state import GameState
@@ -93,7 +93,7 @@ class ActionValidator:
         )
         
         # Get valid card plays
-        valid_actions.extend(self._get_valid_card_plays(player))
+        valid_actions.extend(self._get_valid_card_plays(player, filter_for_ai))
         
         # Get valid tussles
         valid_actions.extend(self._get_valid_tussles(player, filter_for_ai))
@@ -113,12 +113,14 @@ class ActionValidator:
         
         return valid_actions
     
-    def _get_valid_card_plays(self, player: Player) -> List[ValidAction]:
+    def _get_valid_card_plays(self, player: Player, filter_for_ai: bool = False) -> List[ValidAction]:
         """
         Get all valid card play actions for a player.
         
         Args:
             player: The player to check
+            filter_for_ai: If True, drop guaranteed-loss free tussles (Channel),
+                          as _get_valid_tussles does for paid ones
         
         Returns:
             List of ValidAction objects for playing cards
@@ -165,6 +167,8 @@ class ActionValidator:
                 tussle_options = channel.get_tussle_options(
                     self.game_state, player, game_engine=self.engine
                 )
+                if filter_for_ai:
+                    tussle_options = self._drop_losing_tussles(tussle_options)
                 if tussle_options:
                     valid_actions.append(
                         ValidAction(
@@ -326,6 +330,22 @@ class ActionValidator:
             "min_targets": min_targets
         }
     
+    def _drop_losing_tussles(self, tussle_options: Dict[str, List[str]]) -> Dict[str, List[str]]:
+        """Remove tussles predicted to break the attacker; drop attackers left with none."""
+        kept: Dict[str, List[str]] = {}
+        for attacker_id, targets in tussle_options.items():
+            attacker = self.game_state.find_card_by_id(attacker_id)
+            winning = [
+                t for t in targets
+                if t == "direct_attack"
+                or attacker is None
+                or (defender := self.game_state.find_card_by_id(t)) is None
+                or self.engine.predict_tussle_winner(attacker, defender) != "defender"
+            ]
+            if winning:
+                kept[attacker_id] = winning
+        return kept
+
     def _get_valid_tussles(
         self,
         player: Player,

@@ -577,6 +577,39 @@ class LLMPlayer:
             )
         return filtered
 
+    @staticmethod
+    def _free_tussle_targets(
+        requested_ids: Optional[List[str]], tussle_options: Dict[str, List[str]]
+    ) -> List[str]:
+        """
+        Validate a free-tussle play's (Channel) ordered ``[attacker, defender]``
+        or ``[attacker]`` (direct attack) selection against ``tussle_options``.
+
+        ``target_options`` only lists the attackers, so the generic filter would
+        drop the defender. Here the pair is checked as a whole. An illegal or
+        missing selection falls back to the first legal tussle (direct attacks
+        last, so a defender is preferred), never to a tussle the AI didn't pick
+        with a defender silently dropped.
+        """
+        if requested_ids:
+            attacker_id = requested_ids[0]
+            targets = tussle_options.get(attacker_id, [])
+            wanted = requested_ids[1] if len(requested_ids) > 1 else "direct_attack"
+            if len(requested_ids) <= 2 and wanted in targets:
+                return list(requested_ids)
+            logger.warning(
+                f"AI selected an illegal free tussle {requested_ids}; "
+                f"legal options: {tussle_options}. Falling back to the first legal one."
+            )
+        for attacker_id, targets in tussle_options.items():
+            for target in targets:
+                if target != "direct_attack":
+                    return [attacker_id, target]
+        for attacker_id, targets in tussle_options.items():
+            if targets:
+                return [attacker_id]
+        return []
+
     def get_action_details(
         self,
         selected_action: ValidAction
@@ -598,7 +631,12 @@ class LLMPlayer:
             result["card_id"] = selected_action.card_id
 
             # target_ids is a list to support multi-target cards (e.g. Sun)
-            valid_ids = self._filter_to_valid_targets(self._last_target_ids, selected_action.target_options)
+            tussle_options = getattr(selected_action, "tussle_options", None)
+            valid_ids = (
+                self._free_tussle_targets(self._last_target_ids, tussle_options)
+                if isinstance(tussle_options, dict) and tussle_options
+                else self._filter_to_valid_targets(self._last_target_ids, selected_action.target_options)
+            )
             if valid_ids:
                 result["target_ids"] = valid_ids
                 logger.debug(f"Using AI-selected targets ({len(valid_ids)}): {valid_ids}")

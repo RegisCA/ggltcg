@@ -124,19 +124,14 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
     setFreeTussle(null);
   }
 
-  // Free-tussle play (Channel), attacker chosen: play straight away if it has
-  // only one target, otherwise open the regular tussle picker for it.
+  // Free-tussle play (Channel), attacker chosen: open the regular tussle picker
+  // for it, even with a single target. Channel is clicked in hand, so the
+  // picker is the player's only chance to see and confirm the tussle it starts.
   const chooseFreeTussleAttacker = useCallback((play: ValidAction, attackerId: string) => {
-    const targets = play.tussle_options?.[attackerId] ?? [];
-    if (targets.length === 1) {
-      setPendingAction(null);
-      executeAction(play, freeTussleTargets(attackerId, targets[0]));
-      return;
-    }
     const attackerName = gameState?.players[humanPlayerId]?.in_play.find(c => c.id === attackerId)?.name;
     setFreeTussle({ play, attackerId });
     setPendingAction(freeTussleTargetAction(play, attackerId, attackerName));
-  }, [executeAction, gameState, humanPlayerId]);
+  }, [gameState, humanPlayerId]);
 
   // Handle action - check if needs target selection modal
   const handleAction = useCallback((action: ValidAction) => {

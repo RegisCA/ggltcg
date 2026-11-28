@@ -34,6 +34,9 @@ from api.analytics import capture_game_analyzed, is_ai_player
 # A tussle with no defender: "X tussled directly (N Charge)" or
 # "X tussled Y from hand (N Charge)" — see build_tussle_description.
 _DIRECT_ATTACK_RE = re.compile(r" tussled (directly|.+ from hand) \(\d+ Charge\)$")
+# A card play that starts a free tussle (Channel):
+# "Played Channel, X tussled <Y | Y from hand | directly> for free (0 Charge)".
+_FREE_TUSSLE_RE = re.compile(r"^Played .+?, .+? tussled (.+?) for free(?:,| \()")
 
 
 def count_player_actions(game_state: GameState) -> Dict[str, Dict[str, int]]:
@@ -59,6 +62,13 @@ def count_player_actions(game_state: GameState) -> Dict[str, Dict[str, int]]:
         action_type = entry.get('action_type')
         if action_type == 'play_card':
             counts[pid]['cards_played'] += 1
+            free = _FREE_TUSSLE_RE.search(entry.get('description', ''))
+            if free:
+                target = free.group(1)
+                if target == 'directly' or target.endswith(' from hand'):
+                    counts[pid]['direct_attacks'] += 1
+                else:
+                    counts[pid]['tussles'] += 1
         elif action_type == 'tussle':
             if _DIRECT_ATTACK_RE.search(entry.get('description', '')):
                 counts[pid]['direct_attacks'] += 1
