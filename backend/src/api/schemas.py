@@ -191,6 +191,14 @@ class ValidAction(BaseModel):
     target_options: Optional[List[str]] = Field(None, description="List of valid target card IDs")
     max_targets: Optional[int] = Field(None, description="Maximum number of targets to select (e.g., 2 for Sun)")
     min_targets: Optional[int] = Field(None, description="Minimum number of targets to select (e.g., 0 for optional targeting)")
+    tussle_options: Optional[Dict[str, List[str]]] = Field(
+        None,
+        description=(
+            "Free tussles a card like Channel can start: attacker ID -> its targets "
+            "(defender IDs or 'direct_attack'). Play with target_card_ids "
+            "[attacker, defender], or [attacker] for a direct attack."
+        ),
+    )
     cost_charge: Optional[int] = None
     alternative_cost_available: Optional[bool] = Field(None, description="Whether an alternative cost is available (e.g., Ballaber)")
     alternative_cost_options: Optional[List[str]] = Field(None, description="Card IDs that can be broken for alternative cost")

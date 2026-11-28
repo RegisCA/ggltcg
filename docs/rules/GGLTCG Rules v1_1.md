@@ -491,6 +491,10 @@ These are automatic checks that happen constantly:
   duplicate.
 * **Direct attacks**: Break a random card from opponent's hand when they have no
   Toys in play (max 2/turn).
+* **Channel**: "You may have 1 of your in-play cards start a tussle for free."
+  Choose one of your Toys and its target (a Toy, or a direct attack where
+  allowed) when you play Channel. The tussle follows every normal rule
+  (Archer can't, max 2 direct attacks/turn) except that its cost is not paid.
 
 ***
 

@@ -71,8 +71,30 @@ def format_valid_actions_for_ai(valid_actions: list, game_state=None, ai_player_
         # DEBUG: Log target_options for debugging
         logger.debug(f"Action {i} ({action.description}): target_options={action.target_options}, alt_cost={action.alternative_cost_options}, max_targets={action.max_targets}")
         
+        # Free-tussle play (Channel): list each attacker with what it may tussle
+        tussle_options = getattr(action, "tussle_options", None)
+        if tussle_options:
+            lines = []
+            for attacker_id, targets in tussle_options.items():
+                attacker_name, _, _ = get_card_details(attacker_id)
+                for target in targets:
+                    if target == "direct_attack":
+                        lines.append(
+                            f"target_ids [{attacker_id}]: YOUR {attacker_name} direct attacks for free"
+                        )
+                    else:
+                        defender_name, _, owner_label = get_card_details(target)
+                        lines.append(
+                            f"target_ids [{attacker_id}, {target}]: YOUR {attacker_name} "
+                            f"tussles {owner_label} {defender_name} for free"
+                        )
+            tussle_list = '\n   - '.join(lines)
+            action_text += (
+                "\n   Choose ONE free tussle (target_ids = [attacker UUID, defender UUID], "
+                f"or [attacker UUID] for a direct attack):\n   - {tussle_list}"
+            )
         # Add target information if available
-        if action.target_options is not None and len(action.target_options) > 0:
+        elif action.target_options is not None and len(action.target_options) > 0:
             if action.target_options == ["direct_attack"]:
                 action_text += " [Direct attack - no defender]"
             else:

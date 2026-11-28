@@ -29,8 +29,15 @@ def add_tactical_labels(sequences: list[dict]) -> list[dict]:
         charge_spent = seq.get("total_charge_spent", 0)
 
         # Count action types
-        attack_count = sum(1 for a in actions if a.get("action_type") in ["tussle", "direct_attack"])
-        play_count = sum(1 for a in actions if a.get("action_type") == "play_card")
+        # A free-tussle play (Channel) is an attack, not a passive card play
+        attack_count = sum(
+            1 for a in actions
+            if a.get("action_type") in ["tussle", "direct_attack"] or a.get("free_tussle")
+        )
+        play_count = sum(
+            1 for a in actions
+            if a.get("action_type") == "play_card" and not a.get("free_tussle")
+        )
         has_resource = any(a.get("card_name") in ["Surge", "Rush"] for a in actions)
 
         # Determine label

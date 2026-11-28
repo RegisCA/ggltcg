@@ -67,6 +67,9 @@ export interface ValidAction {
   target_options?: string[];  // List of valid target card IDs
   max_targets?: number;  // Maximum number of targets to select (e.g., 2 for Sun)
   min_targets?: number;  // Minimum number of targets required (0 for optional)
+  // Free-tussle plays (Channel): attacker ID -> defender IDs or 'direct_attack'.
+  // Played with targets [attacker, defender], or [attacker] for a direct attack.
+  tussle_options?: Record<string, string[]>;
   cost_charge?: number;
   alternative_cost_available?: boolean;  // Whether alternative cost is available (e.g., Ballaber)
   alternative_cost_options?: string[];  // Card IDs that can be used for alternative cost

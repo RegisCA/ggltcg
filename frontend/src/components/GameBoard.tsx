@@ -24,6 +24,7 @@ import { ActionBar } from './ActionBar';
 import { TargetSelectionModal } from './TargetSelectionModal';
 import { GameMessages } from './GameMessages';
 import { LocalPlayerProvider } from '../contexts/LocalPlayerContext';
+import { freeTussleAttackers, freeTussleTargetAction, freeTussleTargets } from '../utils/freeTussle';
 
 interface GameBoardProps {
   gameId: string;
@@ -35,6 +36,9 @@ interface GameBoardProps {
 export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: GameBoardProps) {
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<ValidAction | null>(null);
+  // Free-tussle play (Channel) whose attacker is chosen; pendingAction is then
+  // the attacker's tussle-target picker.
+  const [freeTussle, setFreeTussle] = useState<{ play: ValidAction; attackerId: string } | null>(null);
   
   // Responsive layout detection
   const { isDesktop, isMobile, isPhone, isLandscape, isTablet, width, height } = useResponsive();
@@ -117,10 +121,31 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
   // Clear pendingAction (modal) when turn ends or active player changes
   if (gameState && gameState.active_player_id !== humanPlayerId && pendingAction) {
     setPendingAction(null);
+    setFreeTussle(null);
   }
+
+  // Free-tussle play (Channel), attacker chosen: open the regular tussle picker
+  // for it, even with a single target. Channel is clicked in hand, so the
+  // picker is the player's only chance to see and confirm the tussle it starts.
+  const chooseFreeTussleAttacker = useCallback((play: ValidAction, attackerId: string) => {
+    const attackerName = gameState?.players[humanPlayerId]?.in_play.find(c => c.id === attackerId)?.name;
+    setFreeTussle({ play, attackerId });
+    setPendingAction(freeTussleTargetAction(play, attackerId, attackerName));
+  }, [gameState, humanPlayerId]);
 
   // Handle action - check if needs target selection modal
   const handleAction = useCallback((action: ValidAction) => {
+    // Free-tussle play (Channel): pick the attacker (skipped if only one), then its target
+    const freeTussleAttackerIds = freeTussleAttackers(action);
+    if (freeTussleAttackerIds.length === 1) {
+      chooseFreeTussleAttacker(action, freeTussleAttackerIds[0]);
+      return;
+    }
+    if (freeTussleAttackerIds.length > 1) {
+      setPendingAction({ ...action, target_options: freeTussleAttackerIds, min_targets: 1, max_targets: 1 });
+      return;
+    }
+
     const needsTargetSelection =
       (action.action_type === 'play_card' || action.action_type === 'activate_ability') &&
       action.target_options &&
@@ -133,7 +158,7 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
     }
 
     executeAction(action, []);
-  }, [executeAction]);
+  }, [executeAction, chooseFreeTussleAttacker]);
 
   // Handle direct card click from Hand zone - find and execute play_card action
   const handleHandCardClick = useCallback((cardId: string) => {
@@ -201,6 +226,19 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
     alternativeCostCard?: string
   ) => {
     if (!pendingAction) return;
+
+    // Free-tussle play (Channel), step 2: the attacker's target was picked
+    if (freeTussle && selectedTargets.length === 1) {
+      executeAction(freeTussle.play, freeTussleTargets(freeTussle.attackerId, selectedTargets[0]));
+      setFreeTussle(null);
+      setPendingAction(null);
+      return;
+    }
+    // Free-tussle play (Channel), step 1: the attacker was picked
+    if (pendingAction.tussle_options && selectedTargets.length === 1) {
+      chooseFreeTussleAttacker(pendingAction, selectedTargets[0]);
+      return;
+    }
     
     // For tussle actions, we need to find the actual action with this target
     // because the backend expects the specific tussle action, not a synthetic one
@@ -221,10 +259,11 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
     
     executeAction(pendingAction, selectedTargets, alternativeCostCard);
     setPendingAction(null);
-  }, [pendingAction, executeAction, validActionsData?.valid_actions]);
+  }, [pendingAction, freeTussle, executeAction, chooseFreeTussleAttacker, validActionsData?.valid_actions]);
 
   const handleCancelTargetSelection = useCallback(() => {
     setPendingAction(null);
+    setFreeTussle(null);
     // Clear the triggering card's selected state too — otherwise the card that
     // opened the modal stays highlighted after cancelling.
     setSelectedCard(null);

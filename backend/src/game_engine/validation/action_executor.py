@@ -15,6 +15,7 @@ from game_engine.models.player import Player
 from game_engine.models.card import Card
 from game_engine.rules.effects.continuous_effects import BallaberCostEffect
 from game_engine.rules.effects.action_effects import (
+    ChannelEffect,
     FixEffect, CopyEffect, TwistEffect, BreakTargetEffect, ReturnTargetToHandEffect,
 )
 
@@ -157,6 +158,8 @@ class ActionExecutor:
         target_labels = self._capture_target_labels(kwargs)
         opponent = self.game_state.get_opponent(player.player_id)
         opponent_charge_before = opponent.charge
+        # A direct attack inside the play (Channel) breaks a card from hand
+        opponent_hand_before = {c.id for c in opponent.hand}
 
         # Execute the play. An alternative cost (Ballaber) is paid inside
         # engine.play_card, so the played Toy gets the same treatment as a
@@ -176,9 +179,13 @@ class ActionExecutor:
         self.engine.check_state_based_actions()
         
         # Build description
+        broken_from_hand = next(
+            (c.name for c in opponent.break_zone if c.id in opponent_hand_before), None
+        )
         description = self._build_play_card_description(
             card, cost, kwargs, target_labels,
             opponent_charge_lost=(opponent.name, opponent_charge_before - opponent.charge),
+            broken_from_hand=broken_from_hand,
         )
 
         # Build target info for response message
@@ -516,6 +523,7 @@ class ActionExecutor:
         kwargs: Dict[str, Any],
         target_labels: Optional[Dict[str, str]] = None,
         opponent_charge_lost: Optional[Tuple[str, int]] = None,
+        broken_from_hand: Optional[str] = None,
     ) -> str:
         """
         Build a concise description of playing a card.
@@ -550,6 +558,17 @@ class ActionExecutor:
                 effect_clause = f", copied {target_names}"
             elif card.has_effect_type(TwistEffect):
                 effect_clause = f", took control of {target_names}"
+            elif card.has_effect_type(ChannelEffect):
+                # Same wording as a paid tussle (build_tussle_description), so
+                # the log and game stats (count_player_actions) read it the same
+                attacker = name_of(targets[0])
+                if len(targets) > 1:
+                    target = f" {name_of(targets[1])}"
+                elif broken_from_hand:
+                    target = f" {broken_from_hand} from hand"
+                else:
+                    target = " directly"
+                effect_clause = f", {attacker} tussled{target} for free"
         if opponent_charge_lost and opponent_charge_lost[1] > 0:
             effect_clause += f", {opponent_charge_lost[0]} lost {opponent_charge_lost[1]} Charge"
 
@@ -639,6 +658,13 @@ class ActionExecutor:
                                 f"Invalid target: {target.name} (ID: {target.id}) is not a valid target "
                                 f"for {card.name}. Valid targets: {[t.name for t in valid_targets]}"
                             )
+
+                # Check the selection as a whole (e.g. Channel's attacker/defender pair)
+                selection_error = effect.validate_target_selection(
+                    self.game_state, player, target_kwargs.get("targets") or []
+                )
+                if selection_error:
+                    return f"Invalid targets for {card.name}: {selection_error}"
         
         return None  # All targets are valid
 

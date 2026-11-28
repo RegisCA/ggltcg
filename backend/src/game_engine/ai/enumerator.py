@@ -147,6 +147,23 @@ def _expand_action(va, game_state: "GameState") -> List[Dict[str, Any]]:
             for tid in opts
         ]
 
+    tussle_options = getattr(va, "tussle_options", None)
+    if at == "play_card" and tussle_options:
+        # Channel: [attacker, defender] pairs, or [attacker] for a direct attack.
+        # Not capped: like paid tussles (one ValidAction per pair, never capped),
+        # every free tussle is searched; MAX_NODES bounds the total.
+        return [
+            {
+                **_step(
+                    "play_card", va.card_id, va.card_name,
+                    (attacker_id,) if target == "direct_attack" else (attacker_id, target),
+                ),
+                "free_tussle": "direct_attack" if target == "direct_attack" else "tussle",
+            }
+            for attacker_id, targets in tussle_options.items()
+            for target in targets
+        ]
+
     if at == "play_card":
         opts = va.target_options
         if not opts:
@@ -407,6 +424,7 @@ def _format_actions(path: List[Dict[str, Any]], state: "GameState") -> List[Dict
             "target_names": target_names or None,
             "target_name": target_names[0] if target_names else None,
             "charge_cost": charge_cost,
+            "free_tussle": step.get("free_tussle"),
         })
     actions.append(_end_turn_action())
     return actions
@@ -439,7 +457,16 @@ def _raw_string(path: List[Dict[str, Any]], charge_spent: int, charge_available:
     parts = []
     for step in path:
         name = step["card_name"] or step["card_id"] or ""
-        if step["action_type"] == "play_card":
+        if step["action_type"] == "play_card" and step.get("free_tussle"):
+            # Channel: render the free tussle it starts, like a paid one
+            attacker_id, *defender = step["target_ids"]
+            attacker = card_labels.get(attacker_id, attacker_id)
+            if step["free_tussle"] == "direct_attack":
+                parts.append(f"play {name}: free direct_attack {attacker}".strip())
+            else:
+                tgt = card_labels.get(defender[0], defender[0])
+                parts.append(f"play {name}: free tussle {attacker}->{tgt}".strip())
+        elif step["action_type"] == "play_card":
             target_ids = step["target_ids"]
             if target_ids:
                 targets = ",".join(card_labels.get(tid, tid) for tid in target_ids)
