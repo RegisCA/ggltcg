@@ -47,6 +47,7 @@
   "overrides": {
     "form-data": "^4.0.6",
     "dompurify": "^3.5.0",
-    "follow-redirects": "^1.16.2"
+    "follow-redirects": "^1.16.2",
+    "fflate": "^0.8.4"
   }
 }
