@@ -23,7 +23,9 @@ DEFAULT_FALLBACK_MODEL = "gemini-2.5-flash-lite"
 # silently inventing a number.
 MODEL_PRICING_PER_MTOK: dict[str, tuple[float, float]] = {
     "gemini-2.5-flash-lite": (0.10, 0.40),
-    "gemini-flash-lite-latest": (0.10, 0.40),
+    # Alias: resolved to gemini-3.5-flash-lite on 2026-12-20. Google can repoint it,
+    # so keep this equal to the price of whatever model it currently serves.
+    "gemini-flash-lite-latest": (0.30, 2.50),
     "gemini-2.0-flash": (0.10, 0.40),
     "gemini-3.5-flash-lite": (0.30, 2.50),
 }
