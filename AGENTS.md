@@ -2,7 +2,7 @@
 
 This is a custom trading card game - verify mechanics against authoritative sources, don't assume.
 
-Remember that your context window is limited - especially the output size. So you should always work in discrete steps and leverage #runSubagent.
+Work in discrete steps. Use a subagent only for a genuinely independent, sizeable piece of work (unrelated modules, a wide multi-file investigation); do single-file reads, sequential steps and small tasks directly.
 
 ## Authoritative Sources
 
@@ -47,8 +47,7 @@ setup, cards = create_game_with_cards(
 ## Git Workflow
 
 Two GitHub accounts: `regisca-bot` for automated PRs, `RegisCA` for manual work.
-Check `gh auth status` before commits. See `bot-workflow.instructions.md` for PR workflow.
-Access to GitHub MCP tools is enabled.
+Check `gh auth status` before commits. See `.github/instructions/bot-workflow.instructions.md` for PR workflow.
 
 ## Subsystem Guides
 
@@ -62,5 +61,5 @@ Access to GitHub MCP tools is enabled.
 | Backend | Python 3.13, FastAPI, SQLAlchemy |
 | Frontend | TypeScript, React 19, TanStack Query, Vite 7 |
 | AI | Google Gemini (`gemini-flash-lite-latest`), enum-based action enumeration + strategic selection (1 LLM call/turn). |
-| Database | SQLite (local/simulation), PostgreSQL (production) |
+| Database | PostgreSQL on Render (production, and usually local dev), SQLite (simulations, tests) |
 | Deploy | Render (backend), Vercel (frontend) - auto-deploy from main |

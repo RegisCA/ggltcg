@@ -6,11 +6,11 @@
 
 ---
 
-## 🔴 Check Backend Facts First
+## Check Backend Facts First
 
 Before writing backend code, verify these facts:
 
-### Game State Manipulation (HIGH RISK)
+### Game State Manipulation
 
 **Problem**: Agents bypass game logic with direct state modifications
 
@@ -23,7 +23,7 @@ Before writing backend code, verify these facts:
 | `engine._break_card(card, owner, True)` | `player.break_zone.append(card)` |
 | `game_state.find_card_by_id(id)` | `next(c for c in cards if c.name == name)` |
 
-### Test Setup (HIGH RISK - Causes impossible states)
+### Test Setup
 
 **Problem**: Tests create invalid game states with wrong turn/player combinations
 
@@ -52,7 +52,7 @@ setup, cards = create_game_with_cards(
 
 ## Architecture Patterns
 
-### ID-Based Lookups (CRITICAL)
+### ID-Based Lookups
 
 Multiple cards can have the same name in different zones. **Always use IDs**.
 
@@ -75,7 +75,7 @@ card = next((c for c in cards if c.name == "Ka"), None)
 ```python
 # ✅ CORRECT - GameEngine for logic
 engine.play_card(player, card, target_ids=[target.id])
-engine._sleep_card(card, owner, was_in_play=True)
+engine._break_card(card, owner, was_in_play=True)
 
 # ❌ WRONG - GameState shouldn't have logic
 game_state.play_card(card)  # Method shouldn't exist here
@@ -114,10 +114,10 @@ card.strength = 5                # Bypasses effect calculations!
 Card effects are defined in `backend/data/cards.csv`, parsed by `EffectRegistry`.
 
 ```csv
-name,type,cost,effect_definitions,...
-Ka,Toy,1,stat_boost:strength:2,...
-Rush,Action,0,gain_charge:2:not_first_turn,...
-Clean,Action,0,break_all,...
+name,status,cost,effect,speed,strength,stamina,...,effects
+Ka,18,2,Your cards have + 2 strength.,5,9,1,...,stat_boost:strength:2
+Rush,18,0,Gain 2 Charge. [...],,,,...,gain_charge:2:not_first_turn
+Clean,18,3,Break all cards that are in play.,,,,...,break_all
 ```
 
 **Custom classes only** for truly unique mechanics (Copy, Transform).
@@ -128,9 +128,9 @@ Clean,Action,0,break_all,...
 if isinstance(effect, PlayEffect):
     effect.apply(game_state, **kwargs)
 if isinstance(effect, ContinuousEffect):
-    effect.get_stat_modifier(card)
+    effect.modify_stat(card, "strength", base_value, game_state)
 if isinstance(effect, ActivatedEffect):
-    effect.can_activate(card, game_state)
+    effect.can_apply(game_state)
 ```
 
 **See**: `docs/development/EFFECT_SYSTEM_ARCHITECTURE.md`
@@ -151,7 +151,7 @@ setup, cards = create_game_with_cards(
     player2_in_play=["Knight", "Beary"],
     active_player="player1",
     turn_number=3,
-    player1_cc=5,
+    player1_charge=5,
 )
 
 # Access created cards by key pattern
@@ -222,30 +222,15 @@ from ..models.card import Card
 from ..models.game_state import GameState
 ```
 
-### Logging
-
-```python
-import logging
-logger = logging.getLogger(__name__)
-
-logger.debug("Detailed info")
-logger.info("General information")
-logger.warning("Warning message")
-logger.error("Error occurred", exc_info=True)
-```
-
 ### Docstrings
 
 ```python
-def apply_damage(self, amount: int) -> None:
+def apply_damage(self, damage: int) -> None:
     """
-    Apply damage to this card, reducing current stamina.
+    Reduce this card's current stamina.
     
     Args:
-        amount: Amount of damage to apply (positive integer)
-        
-    Raises:
-        ValueError: If amount is negative
+        damage: Amount of damage to apply
     """
 ```
 
@@ -275,7 +260,7 @@ abstraction. `get_ai_player()` always builds the same enum-based player.
 
 | Issue | Cause | Fix |
 |-------|-------|-----|
-| AI makes illegal moves | Card descriptions in prompt don't match actual effects | Update card text in `turn_planner.py` |
+| AI misjudges a card | Its strategy note is missing or wrong | Update `ai/prompts/card_guidance.yaml` (effect text itself comes from `cards.csv`) |
 | AI sees wrong stats | Using base stats instead of buffed | Check `get_effective_*()` methods |
 | Target selection wrong | Card ID vs name confusion | Ensure IDs in valid actions list |
 
@@ -289,7 +274,6 @@ cd backend
 pytest tests/ -v                    # All tests
 pytest tests/test_game_engine.py -v # Specific file
 pytest tests/test_file.py::TestClass::test_method -v  # Specific test
-pytest --cov=src tests/             # With coverage
 ```
 
 ---
@@ -310,8 +294,8 @@ pytest --cov=src tests/             # With coverage
 | File | Purpose |
 |------|---------|
 | `src/game_engine/game_engine.py` | Core game logic |
-| `src/game_engine/game_state.py` | Game state data |
+| `src/game_engine/models/game_state.py` | Game state data |
 | `src/game_engine/models/card.py` | Card model |
-| `src/game_engine/effects/` | Effect system |
+| `src/game_engine/rules/effects/` | Effect system |
 | `data/cards.csv` | Card definitions |
 | `tests/conftest.py` | Test fixtures |

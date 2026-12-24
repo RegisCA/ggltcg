@@ -6,20 +6,20 @@
 
 ---
 
-## 🔴 Check Frontend Facts First
+## Check Frontend Facts First
 
-### API Contracts (HIGH RISK)
+### API Contracts
 
 **Problem**: Frontend sends card names instead of IDs to API
 
-**Solution**: All API requests use card IDs, NEVER card names
+**Solution**: All API requests use card IDs, never card names
 
 ```typescript
 // ✅ CORRECT
 interface PlayCardRequest {
   player_id: string;
   card_id: string;        // NOT card_name
-  target_ids?: string[];  // NOT target_card_names
+  target_card_ids?: string[];  // NOT card names
 }
 
 // ❌ WRONG
@@ -29,17 +29,17 @@ interface PlayCardRequest {
 }
 ```
 
-### Spacing Values (CAUSES INCONSISTENCY)
+### Spacing Values
 
 **Problem**: Agents hardcode spacing values instead of using design tokens
 
-**Solution**: ALWAYS use CSS custom properties
+**Solution**: Use CSS custom properties
 
 | ✅ CORRECT | ❌ WRONG |
 |------------|----------|
 | `var(--spacing-component-md)` | `16px` |
 | `var(--spacing-component-sm)` | `12px` |
-| `className="panel-padding"` | `style={{ padding: '16px' }}` |
+| `className="card-padding"` | `style={{ padding: '16px' }}` |
 
 ---
 
@@ -62,10 +62,9 @@ Defined in `frontend/src/index.css`:
 ### Utility Classes
 
 ```css
-.panel-padding   /* padding: var(--spacing-component-md) */
-.modal-padding   /* padding: var(--spacing-component-lg) */
-.card-padding    /* padding: var(--spacing-component-sm) */
-.content-spacing /* gap: var(--spacing-component-md) */
+.card-padding    /* padding: var(--spacing-component-md) */
+.modal-padding   /* padding: var(--spacing-component-lg); -md at 640px and below */
+.content-spacing /* margin-top: var(--spacing-component-md) between children */
 ```
 
 ### Usage Examples
@@ -79,7 +78,7 @@ Defined in `frontend/src/index.css`:
 </div>
 
 // ✅ CORRECT - utility classes
-<div className="panel-padding">
+<div className="card-padding">
   <div className="content-spacing">
     Content
   </div>
@@ -96,23 +95,24 @@ Defined in `frontend/src/index.css`:
 
 ## Typography
 
-**Full documentation**: See `docs/development/TYPOGRAPHY_DESIGN_SYSTEM.md`
+**Source**: `docs/plans/DESIGN_SYSTEM_PAPER_AND_INK.md` §3
 
 **Summary**:
 
-- Single font family: **Lato** (loaded via Google Fonts in `index.html`)
-- Two weights only: 400 (normal), 700 (bold)
+- **Lato** (400/700/900) for all UI text: stats, effect text, labels, buttons
+- **Gochi Hand** via `var(--font-card-name)` for card names and existing screen titles
 
 ```tsx
 // ✅ CORRECT
 <h1 className="text-3xl font-bold">Game Title</h1>
 <p className="text-base font-normal">Body text</p>
+<span style={{ fontFamily: 'var(--font-card-name)' }}>{card.name}</span>
 
-// ❌ WRONG - never add custom fonts
+// ❌ WRONG - Bangers is retired
 <div style={{ fontFamily: "'Bangers', sans-serif" }}>
 ```
 
-**Exceptions**: NONE. Visual hierarchy from weight and size, not font family.
+Don't add other font families.
 
 ---
 
@@ -138,11 +138,11 @@ export const CardDisplay: React.FC<CardDisplayProps> = ({
 
 ### React Query for API State
 
+Use the hooks in `src/hooks/useGame.ts`, which own the query keys:
+
 ```typescript
-const { data: gameState } = useQuery({
-  queryKey: ['game', gameId],
-  queryFn: () => gameService.getGameState(gameId),
-  refetchInterval: 1000  // Poll for updates
+const { data: gameState } = useGameState(gameId, playerId, {
+  refetchInterval: 2000,  // Poll for updates
 });
 ```
 
@@ -165,13 +165,16 @@ const card: Card = { id: `preview-${data.name}`, name: data.name, ... };
 ## API Response Types
 
 ```typescript
-interface GameStateResponse {
+interface GameState {
   game_id: string;
-  turn: number;
-  phase: "Start" | "Main" | "End";
+  turn_number: number;
+  phase: 'Start' | 'Main' | 'End';
   active_player_id: string;
-  players: Record<string, PlayerState>;
-  play_by_play: PlayByPlayEntry[];
+  first_player_id: string;
+  players: Record<string, Player>;
+  winner: string | null;
+  is_game_over: boolean;
+  play_by_play?: PlayByPlayEntry[];
 }
 ```
 
@@ -185,29 +188,25 @@ interface GameStateResponse {
 
 ## Layout Patterns
 
-### GameBoard Layout (Desktop)
+### GameBoard Layout
 
-```tsx
-// 2-column grid: game zones | messages+actions
-<div className="grid" style={{ 
-  gap: 'var(--spacing-component-sm)', 
-  gridTemplateColumns: '1fr 350px' 
-}}>
-  <div className="space-y-3">
-    {/* Left: Opponent zones, player zones, hand */}
-  </div>
-  <div className="space-y-3">
-    {/* Right: Messages + Actions (350px fixed) */}
-  </div>
-</div>
+One CSS grid at every width: `.game-board-grid` in `frontend/src/index.css`.
+`GameBoard.tsx` only assigns each zone its `gridArea`.
+
+```css
+grid-template-areas:
+  "my-inplay opp-inplay"
+  "my-break  opp-break"
+  "hand      hand"
+  "actionbar actionbar";
 ```
 
 ### Zone Organization
 
-- Each player's zones: InPlay + Break side-by-side
-- Clear divider between opponent and player zones
-- Hand full-width below player's zones only
-- Messages + Actions always visible on right
+- Your zones are the left column, the opponent's the right
+- Hand spans the full width below both boards
+- The message log is a full-width ticker above the grid
+- The turn bar sticks to the bottom of the viewport
 
 ---
 
@@ -230,6 +229,6 @@ npm run dev
 |------|---------|
 | `src/index.css` | Design tokens, utility classes |
 | `src/utils/cardFactory.ts` | Card creation helpers |
-| `src/services/gameService.ts` | API client |
-| `src/components/GameBoard/` | Main game UI |
+| `src/api/gameService.ts` | API client |
+| `src/components/GameBoard.tsx` | Main game UI |
 | `src/types/` | TypeScript interfaces |
