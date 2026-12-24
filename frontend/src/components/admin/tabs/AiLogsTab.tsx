@@ -98,7 +98,7 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
             <button
               onClick={onClearFilter}
               className="bg-white/10 hover:bg-white/15 text-[var(--ink-text)] rounded text-sm"
-              style={{ padding: '4px var(--spacing-component-sm)' }}
+              style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
             >
               Clear Filter
             </button>
@@ -118,7 +118,7 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
             value={playerFilter}
             onChange={(e) => setPlayerFilter(e.target.value)}
             className="bg-black/20 border border-white/10 rounded text-sm text-[var(--ink-text)]"
-            style={{ padding: '4px var(--spacing-component-sm)' }}
+            style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
           >
             <option value={ALL_PLAYERS}>All players</option>
             {playerOptions.map(p => (
@@ -132,7 +132,7 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
             value={decisionTypeFilter}
             onChange={(e) => setDecisionTypeFilter(e.target.value)}
             className="bg-black/20 border border-white/10 rounded text-sm text-[var(--ink-text)]"
-            style={{ padding: '4px var(--spacing-component-sm)' }}
+            style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
           >
             <option value={ALL_DECISION_TYPES}>All decision types</option>
             {decisionTypeOptions.map(d => (
@@ -144,14 +144,14 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
           <button
             onClick={expandAll}
             className="bg-white/10 hover:bg-white/15 text-[var(--ink-text)] rounded text-xs"
-            style={{ padding: '4px var(--spacing-component-sm)' }}
+            style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
           >
             Expand all
           </button>
           <button
             onClick={collapseAll}
             className="bg-white/10 hover:bg-white/15 text-[var(--ink-text)] rounded text-xs"
-            style={{ padding: '4px var(--spacing-component-sm)' }}
+            style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
           >
             Collapse all
           </button>
@@ -212,7 +212,7 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
                   <div className="flex justify-end" style={{ marginBottom: 'var(--spacing-component-sm)' }}>
                     <button
                       className="bg-white/10 hover:bg-white/15 text-[var(--ink-text)] rounded text-xs"
-                      style={{ padding: '4px var(--spacing-component-sm)' }}
+                      style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
                       onClick={async (e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -436,7 +436,7 @@ const AiLogsTab: React.FC<AiLogsTabProps> = ({ aiLogsData, gameIdFilter, onClear
               </div>
               <button
                 className="bg-blue-600 hover:bg-blue-700 rounded text-sm"
-                style={{ padding: '4px var(--spacing-component-sm)' }}
+                style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
                 onClick={() => setSelectedLog(selectedLog?.id === log.id ? null : log)}
               >
                 {selectedLog?.id === log.id ? 'Hide' : 'Details'}

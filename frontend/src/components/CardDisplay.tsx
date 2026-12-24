@@ -56,9 +56,9 @@ interface CardDisplayProps {
 // fluid growth. Height is content-driven above a minimum so rows of cards in a
 // grid-auto-rows:1fr container stay even without wasting space (no card art).
 const SIZE = {
-  small: { width: 120, maxWidth: 175, minHeight: 92, padding: '6px 7px', cost: 16, costFont: 10, name: 13, effect: 10.5, statSize: 'small' as const, showEffect: false, gap: 6 },
-  medium: { width: 165, maxWidth: 250, minHeight: 104, padding: '7px 8px', cost: 20, costFont: 12, name: 16, effect: 10.5, statSize: 'medium' as const, showEffect: true, gap: 8 },
-  large: { width: 330, maxWidth: 330, minHeight: 300, padding: '16px', cost: 30, costFont: 18, name: 26, effect: 13, statSize: 'large' as const, showEffect: true, gap: 12 },
+  small: { width: 120, maxWidth: 175, minHeight: 92, padding: '6px 7px', cost: 16, costFont: 10, name: 13, effect: 10.5, statSize: 'small' as const, showEffect: false, gap: '6px' },
+  medium: { width: 165, maxWidth: 250, minHeight: 104, padding: '7px var(--spacing-component-xs)', cost: 20, costFont: 12, name: 16, effect: 10.5, statSize: 'medium' as const, showEffect: true, gap: 'var(--spacing-component-xs)' },
+  large: { width: 330, maxWidth: 330, minHeight: 300, padding: 'var(--spacing-component-md)', cost: 30, costFont: 18, name: 26, effect: 13, statSize: 'large' as const, showEffect: true, gap: 'var(--spacing-component-sm)' },
 };
 
 // Target-pill palette (§4). Hand cards are always yours (paper), so these are
@@ -263,7 +263,7 @@ export function CardDisplay({
 
         {/* Body: Toy → stat rail + effect; Action → effect full width */}
         {isToy ? (
-          <div style={{ display: 'flex', gap: `${cfg.gap}px` }}>
+          <div style={{ display: 'flex', gap: cfg.gap }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', flexShrink: 0 }}>
               {([['SPD', card.speed, card.base_speed, undefined], ['STR', card.strength, card.base_strength, undefined], ['STA', card.stamina, card.base_stamina, card.current_stamina]] as const).map(
                 ([label, value, base, current]) => (

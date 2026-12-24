@@ -77,7 +77,7 @@ function ModeCard({
         {title}
       </div>
       <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink-muted)' }}>{description}</div>
-      <div style={{ fontSize: '12px', color: 'var(--ink-faint)', marginTop: '4px' }}>{hint}</div>
+      <div style={{ fontSize: '12px', color: 'var(--ink-faint)', marginTop: 'var(--spacing-component-2xs)' }}>{hint}</div>
     </button>
   );
 }
@@ -113,7 +113,7 @@ function SecondaryButton({
         cursor: 'pointer',
       }}
     >
-      <div style={{ fontWeight: 900, fontSize: '15px', color: 'var(--ink-text)', marginBottom: '4px' }}>
+      <div style={{ fontWeight: 900, fontSize: '15px', color: 'var(--ink-text)', marginBottom: 'var(--spacing-component-2xs)' }}>
         {label}
       </div>
       <div style={{ fontSize: '11px', color: 'var(--ink-faint)' }}>{hint}</div>

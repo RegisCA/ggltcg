@@ -142,7 +142,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
             <h2 style={{ fontFamily: 'var(--font-card-name)', fontSize: '28px', color: 'var(--ink-text)' }}>
               Edit Profile
             </h2>
-            <p style={{ marginTop: '4px', fontSize: '14px', color: 'var(--ink-muted)' }}>
+            <p style={{ marginTop: 'var(--spacing-component-2xs)', fontSize: '14px', color: 'var(--ink-muted)' }}>
               Customize how others see you
             </p>
           </div>
@@ -156,7 +156,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              padding: '4px',
+              padding: 'var(--spacing-component-2xs)',
             }}
           >
             &times;
@@ -231,7 +231,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
             <p style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ink-text)', marginBottom: 'var(--spacing-component-xs)' }}>
               Display name rules:
             </p>
-            <ul style={{ listStyle: 'disc', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <ul style={{ listStyle: 'disc', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-2xs)' }}>
               <li style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>1-50 characters</li>
               <li style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>No inappropriate language</li>
               <li style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>Be respectful to other players</li>

@@ -145,38 +145,38 @@ const MaintenanceTab: React.FC = () => {
         {stats && (
           <div className="grid grid-cols-2 md:grid-cols-4" style={{ gap: 'var(--spacing-component-sm)' }}>
             <div className="bg-black/20 rounded-lg" style={{ padding: 'var(--spacing-component-md)' }}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>
                 Active Games
               </h3>
               <p className="text-2xl font-bold">{stats.active_games_total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {stats.active_games_stale} stale (&gt; 24h)
               </p>
             </div>
             <div className="bg-black/20 rounded-lg" style={{ padding: 'var(--spacing-component-md)' }}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>
                 AI Logs
               </h3>
               <p className="text-2xl font-bold">{stats.ai_logs_total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {stats.ai_logs_stale} stale (&gt; 6h)
               </p>
             </div>
             <div className="bg-black/20 rounded-lg" style={{ padding: 'var(--spacing-component-md)' }}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>
                 Playbacks
               </h3>
               <p className="text-2xl font-bold">{stats.playback_total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {stats.playback_stale} stale (&gt; 24h)
               </p>
             </div>
             <div className="bg-black/20 rounded-lg" style={{ padding: 'var(--spacing-component-md)' }}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>
                 Simulations
               </h3>
               <p className="text-2xl font-bold">{stats.simulations_total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {stats.simulations_stale} stale (&gt; 7d)
               </p>
             </div>

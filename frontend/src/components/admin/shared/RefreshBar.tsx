@@ -40,7 +40,7 @@ const RefreshBar: React.FC<RefreshBarProps> = ({ dataUpdatedAt, onRefresh, isFet
         onClick={onRefresh}
         disabled={isFetching}
         className="bg-white/10 hover:bg-white/15 disabled:opacity-50 text-[var(--ink-text)] rounded text-xs"
-        style={{ padding: '4px var(--spacing-component-sm)' }}
+        style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
       >
         {isFetching ? 'Refreshing…' : 'Refresh'}
       </button>

@@ -374,7 +374,7 @@ export function DeckSelection({ onDeckSelected, onBack, hiddenMode = false, defa
                     const isSaving = savingSlot === slotIndex;
 
                     return (
-                      <div key={slotIndex} className="flex flex-col items-center" style={{ gap: '4px' }}>
+                      <div key={slotIndex} className="flex flex-col items-center" style={{ gap: 'var(--spacing-component-2xs)' }}>
                         <button
                           onClick={() => loadFavoriteDeck(slotIndex)}
                           disabled={!hasCard}
@@ -382,7 +382,7 @@ export function DeckSelection({ onDeckSelected, onBack, hiddenMode = false, defa
                             borderRadius: '6px',
                             fontWeight: 700,
                             fontSize: '12px',
-                            padding: '6px 12px',
+                            padding: '6px var(--spacing-component-sm)',
                             border: '1px solid rgba(126,166,224,.35)',
                             background: hasCard ? 'rgba(126,166,224,.15)' : 'rgba(237,232,222,.05)',
                             color: hasCard ? 'var(--you)' : 'var(--ink-faint)',
@@ -400,7 +400,7 @@ export function DeckSelection({ onDeckSelected, onBack, hiddenMode = false, defa
                             borderRadius: '6px',
                             fontWeight: 700,
                             fontSize: '11px',
-                            padding: '4px 8px',
+                            padding: 'var(--spacing-component-2xs) var(--spacing-component-xs)',
                             border: '1px solid rgba(237,232,222,.2)',
                             background: selectedCards.length === 6 && !isSaving ? 'rgba(237,232,222,.1)' : 'transparent',
                             color: selectedCards.length === 6 && !isSaving ? 'var(--ink-text)' : 'var(--ink-faint)',
@@ -461,7 +461,7 @@ export function DeckSelection({ onDeckSelected, onBack, hiddenMode = false, defa
                 marginBottom: 'var(--spacing-component-xs)',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: 'var(--spacing-component-xs)',
               }}
             >
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--gold)', flexShrink: 0 }} />
@@ -488,7 +488,7 @@ export function DeckSelection({ onDeckSelected, onBack, hiddenMode = false, defa
                 marginBottom: 'var(--spacing-component-xs)',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: 'var(--spacing-component-xs)',
               }}
             >
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--them)', flexShrink: 0 }} />

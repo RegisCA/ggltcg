@@ -171,7 +171,7 @@ export function PlayerStats({ playerId, onClose, statsOverride }: PlayerStatsPro
             {stats && (
               <p
                 style={{
-                  marginTop: '4px',
+                  marginTop: 'var(--spacing-component-2xs)',
                   fontSize: '15px',
                   fontWeight: 700,
                   color: isViewer ? 'var(--you)' : 'var(--ink-muted)',
@@ -191,7 +191,7 @@ export function PlayerStats({ playerId, onClose, statsOverride }: PlayerStatsPro
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              padding: '4px',
+              padding: 'var(--spacing-component-2xs)',
             }}
           >
             &times;

@@ -13,6 +13,7 @@ description: "CSS design tokens and styling standards for GGLTCG frontend"
 
 ```css
 @theme {
+  --spacing-component-2xs: 4px;  /* Hairline spacing */
   --spacing-component-xs: 8px;   /* Tight spacing */
   --spacing-component-sm: 12px;  /* Component padding */
   --spacing-component-md: 16px;  /* Default spacing */

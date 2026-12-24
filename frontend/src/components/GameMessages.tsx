@@ -128,7 +128,7 @@ export function GameMessages({
           width: '100%',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
+          gap: 'var(--spacing-component-xs)',
           padding: '6px 10px',
           background: 'none',
           border: 'none',
@@ -200,13 +200,13 @@ export function GameMessages({
                 overflowY: 'auto',
                 height: isOpponentTurn ? (isCompact ? '150px' : '220px') : undefined,
                 maxHeight: isCompact ? '150px' : '220px',
-                padding: '6px 8px',
+                padding: '6px var(--spacing-component-xs)',
               }}
             >
               {displayMessages.length === 0 && !isOpponentThinking ? (
                 <div style={{ color: 'var(--paper-faint)', fontStyle: 'italic', fontSize: '11px' }}>No events yet</div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-2xs)' }}>
                   {playByPlay.length > 0 ? (
                     (() => {
                       const entriesToShow = isCompact ? playByPlay.slice(-5) : playByPlay;
@@ -217,7 +217,7 @@ export function GameMessages({
 
                       return Object.entries(groupedByTurn).map(([turn, entries]) => (
                         <div key={`turn-${turn}`}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '4px 0 2px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: 'var(--spacing-component-2xs) 0 2px' }}>
                             <span style={{ fontSize: '9px', fontWeight: 900, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--paper-faint)', flexShrink: 0 }}>
                               Turn {turn}
                             </span>
@@ -232,7 +232,7 @@ export function GameMessages({
                                 <div
                                   key={`${turn}-${idx}`}
                                   style={{
-                                    padding: '2px 8px',
+                                    padding: '2px var(--spacing-component-xs)',
                                     borderRadius: '4px',
                                     borderLeft: `3px solid ${tickColor(isHuman)}`,
                                     background: isStrategy ? 'rgba(180,142,222,.16)' : entryTint(isHuman),
@@ -264,7 +264,7 @@ export function GameMessages({
                         <div
                           key={`${idx}-${msg.substring(0, 20)}`}
                           style={{
-                            padding: '2px 8px',
+                            padding: '2px var(--spacing-component-xs)',
                             borderRadius: '4px',
                             borderLeft: `3px solid ${tickColor(isHuman)}`,
                             background: entryTint(isHuman),
@@ -283,7 +283,7 @@ export function GameMessages({
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '3px 8px',
+                        padding: '3px var(--spacing-component-xs)',
                         borderRadius: '4px',
                         background: 'rgba(180,142,222,.16)',
                         color: 'var(--them)',

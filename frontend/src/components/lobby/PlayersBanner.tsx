@@ -36,7 +36,7 @@ export function PlayersBanner({
       >
         {/* Player 1 - Right aligned */}
         <div className="text-right">
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: '4px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: 'var(--spacing-component-2xs)' }}>
             Player 1
           </div>
           <div style={{ fontWeight: 900, fontSize: '17px', color: player1Color }}>
@@ -59,7 +59,7 @@ export function PlayersBanner({
 
         {/* Player 2 - Left aligned */}
         <div className="text-left">
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: '4px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: 'var(--spacing-component-2xs)' }}>
             Player 2
           </div>
           <div style={{ fontWeight: 900, fontSize: '17px', color: player2Color }}>

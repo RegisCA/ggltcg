@@ -93,7 +93,7 @@ export function ActionBar({
       style={{
         background: 'var(--bar)',
         borderTop: `1px solid ${isYourTurn ? 'rgba(126,166,224,.35)' : 'rgba(180,142,222,.3)'}`,
-        padding: '8px 12px',
+        padding: 'var(--spacing-component-xs) var(--spacing-component-sm)',
         display: 'flex',
         alignItems: 'center',
         gap: '10px',
@@ -102,7 +102,7 @@ export function ActionBar({
     >
       {isYourTurn ? (
         <>
-          <span className="turn-bar-label" style={{ color: 'var(--you)', fontWeight: 900, fontSize: '13px', paddingLeft: '4px' }}>
+          <span className="turn-bar-label" style={{ color: 'var(--you)', fontWeight: 900, fontSize: '13px', paddingLeft: 'var(--spacing-component-2xs)' }}>
             Your Turn · Turn {turnNumber}
           </span>
           <button

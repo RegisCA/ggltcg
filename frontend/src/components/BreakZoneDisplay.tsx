@@ -32,7 +32,7 @@ const SLOT_STYLE: React.CSSProperties = {
   background: 'rgba(239,231,214,.05)',
   border: '1.5px dashed rgba(239,231,214,.2)',
   borderRadius: '6px',
-  padding: '5px 8px',
+  padding: '5px var(--spacing-component-xs)',
   display: 'flex',
   alignItems: 'center',
   gap: '6px',
@@ -128,7 +128,7 @@ export function BreakZoneDisplay({ cards, playerName }: BreakZoneDisplayProps) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '4px',
+            gap: 'var(--spacing-component-2xs)',
             overflow: 'hidden',
             minWidth: 0,
             flex: '1 1 auto',

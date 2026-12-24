@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({
 
       <p style={{ marginBottom: 'var(--spacing-component-xs)' }}>
         © 2025 GGLTCG
-        <span style={{ margin: '0 8px' }}>•</span>
+        <span style={{ margin: '0 var(--spacing-component-xs)' }}>•</span>
         <a
           href="https://github.com/RegisCA/ggltcg"
           target="_blank"
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
           )}
           {onShowPrivacyPolicy && onShowTermsOfService && (
-            <span style={{ margin: '0 8px' }}>•</span>
+            <span style={{ margin: '0 var(--spacing-component-xs)' }}>•</span>
           )}
           {onShowTermsOfService && (
             <button

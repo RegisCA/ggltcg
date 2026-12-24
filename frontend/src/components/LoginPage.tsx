@@ -140,7 +140,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
                 style={{
                   fontSize: '12px',
                   fontWeight: 700,
-                  padding: '4px 12px',
+                  padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)',
                   borderRadius: '999px',
                   background: 'rgba(237,232,222,.08)',
                   border: '1px solid rgba(237,232,222,.15)',

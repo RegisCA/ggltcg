@@ -54,12 +54,12 @@ export function HandZone({
             className={isCompact ? 'flex flex-wrap' : ''}
             style={
               isCompact
-                ? { gap: '8px', overflowX: 'auto' }
+                ? { gap: 'var(--spacing-component-xs)', overflowX: 'auto' }
                 : {
                     display: 'grid',
                     gridTemplateColumns: cardGridTemplateColumns(size),
                     gridAutoRows: '1fr',
-                    gap: '8px',
+                    gap: 'var(--spacing-component-xs)',
                   }
             }
           >

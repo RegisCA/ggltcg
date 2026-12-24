@@ -144,7 +144,7 @@ export function DesignPreview() {
               {f.label}
             </button>
           ))}
-          <span className="text-xs text-purple-300/60" style={{ margin: '0 4px' }}>|</span>
+          <span className="text-xs text-purple-300/60" style={{ margin: '0 var(--spacing-component-2xs)' }}>|</span>
           {SCREEN_FIXTURES.map((f) => (
             <button
               key={f.id}
