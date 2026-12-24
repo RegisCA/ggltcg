@@ -390,7 +390,7 @@ const PlaybacksTab: React.FC<PlaybacksTabProps> = ({ playbacksData, onNavigateTo
                 <button
                   onClick={() => loadPlaybackDetails(playback.game_id)}
                   className="inline-block bg-blue-600 hover:bg-blue-700 rounded text-xs"
-                  style={{ padding: '4px var(--spacing-component-sm)' }}
+                  style={{ padding: 'var(--spacing-component-2xs) var(--spacing-component-sm)' }}
                 >
                   View Playback Details
                 </button>

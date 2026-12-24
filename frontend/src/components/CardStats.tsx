@@ -168,7 +168,7 @@ export function CardStats({ onClose }: CardStatsProps) {
             <h2 style={{ fontFamily: 'var(--font-card-name)', fontSize: '28px', color: 'var(--ink-text)' }}>
               Card Stats
             </h2>
-            <p style={{ marginTop: '4px', fontSize: '13px', color: 'var(--ink-faint)' }}>
+            <p style={{ marginTop: 'var(--spacing-component-2xs)', fontSize: '13px', color: 'var(--ink-faint)' }}>
               Aggregated across all players — usage = deck inclusion
             </p>
           </div>
@@ -182,7 +182,7 @@ export function CardStats({ onClose }: CardStatsProps) {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              padding: '4px',
+              padding: 'var(--spacing-component-2xs)',
             }}
           >
             &times;

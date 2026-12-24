@@ -146,7 +146,7 @@ export function Leaderboard({ onClose, onViewPlayer, entriesOverride }: Leaderbo
               <h2 style={{ fontFamily: 'var(--font-card-name)', fontSize: '28px', color: 'var(--ink-text)' }}>
                 Leaderboard
               </h2>
-              <p style={{ marginTop: '4px', fontSize: '14px', color: 'var(--ink-muted)' }}>
+              <p style={{ marginTop: 'var(--spacing-component-2xs)', fontSize: '14px', color: 'var(--ink-muted)' }}>
                 Top players by win differential
               </p>
             </div>
@@ -160,7 +160,7 @@ export function Leaderboard({ onClose, onViewPlayer, entriesOverride }: Leaderbo
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                padding: '4px',
+                padding: 'var(--spacing-component-2xs)',
               }}
             >
               &times;

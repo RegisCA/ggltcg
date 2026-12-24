@@ -98,7 +98,7 @@ export function InPlayZone({
               display: 'grid',
               gridTemplateColumns: cardGridTemplateColumns(size),
               gridAutoRows: '1fr',
-              gap: '8px',
+              gap: 'var(--spacing-component-xs)',
               flex: 1,
             }}
           >

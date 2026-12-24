@@ -46,7 +46,7 @@ export function LobbyHeader({
         </button>
 
         <div className="text-center">
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: '4px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-faint)', marginBottom: 'var(--spacing-component-2xs)' }}>
             Game Code
           </div>
           <GameCodeDisplay code={gameCode} size="small" showLabel={false} />

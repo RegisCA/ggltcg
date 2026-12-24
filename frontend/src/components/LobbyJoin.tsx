@@ -175,7 +175,7 @@ export function LobbyJoin({ onLobbyJoined, onBack }: LobbyJoinProps) {
                   cursor: isJoining ? 'not-allowed' : 'text',
                 }}
               />
-              <p style={{ fontSize: '11px', color: 'var(--ink-faint)', textAlign: 'center', marginTop: '4px' }}>
+              <p style={{ fontSize: '11px', color: 'var(--ink-faint)', textAlign: 'center', marginTop: 'var(--spacing-component-2xs)' }}>
                 Example: 9P47XA
               </p>
             </div>
@@ -229,7 +229,7 @@ export function LobbyJoin({ onLobbyJoined, onBack }: LobbyJoinProps) {
             padding: 'var(--spacing-component-md)',
           }}
         >
-          <p style={{ fontWeight: 900, fontSize: '13px', color: 'var(--them)', marginBottom: '4px' }}>
+          <p style={{ fontWeight: 900, fontSize: '13px', color: 'var(--them)', marginBottom: 'var(--spacing-component-2xs)' }}>
             Need a game code?
           </p>
           <p style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>

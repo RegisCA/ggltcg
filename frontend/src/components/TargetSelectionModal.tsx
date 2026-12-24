@@ -225,8 +225,8 @@ export function TargetSelectionModal({
     >
       <div className="flex flex-col" style={{ maxHeight: '70vh' }}>
         {/* Header (§7.4): action name + charge cost */}
-        <div className="flex-shrink-0" style={{ marginBottom: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+        <div className="flex-shrink-0" style={{ marginBottom: 'var(--spacing-component-sm)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-xs)', marginBottom: 'var(--spacing-component-2xs)' }}>
             <span style={{ fontFamily: 'var(--font-card-name)', fontSize: '20px', lineHeight: 1, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {action.card_name}
             </span>
@@ -302,9 +302,9 @@ export function TargetSelectionModal({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '12px',
+                  gap: 'var(--spacing-component-xs)',
+                  padding: '9px var(--spacing-component-sm)',
+                  marginBottom: 'var(--spacing-component-sm)',
                   borderRadius: '8px',
                   border: `2px solid ${useAlternativeCost && !alternativeCostCard && canAffordCharge ? 'var(--gold)' : 'rgba(237,232,222,.18)'}`,
                   background: useAlternativeCost && !alternativeCostCard && canAffordCharge ? 'rgba(242,193,78,.12)' : 'rgba(237,232,222,.04)',
@@ -336,13 +336,13 @@ export function TargetSelectionModal({
                     }
                     const ordered = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
                     return (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-sm)' }}>
                         {ordered.map((grp) => (
                           <div key={grp.label}>
                             <div style={{ fontSize: '9px', fontWeight: 900, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: '2px' }}>
                               {grp.label}
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '10px 10px 4px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '10px 10px var(--spacing-component-2xs)' }}>
                               {grp.cards.map((card) => {
                                 const isSelected = alternativeCostCard === card.id;
                                 return (
@@ -388,7 +388,7 @@ export function TargetSelectionModal({
             }
             const ordered = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
             return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-sm)' }}>
               {ordered.map((grp) => (
                 <div key={grp.label}>
                   <div style={{ fontSize: '9px', fontWeight: 900, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: '2px' }}>
@@ -397,7 +397,7 @@ export function TargetSelectionModal({
                   {/* padding leaves room for the selected ✓ badge (which sits
                       proud of the card corner) so it isn't clipped by the scroll
                       edge or covered by the neighbouring card. */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '10px 10px 4px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', padding: '10px 10px var(--spacing-component-2xs)' }}>
                     {grp.cards.map((card) => {
                       const isSelected = selectedTargets.includes(card.id);
                       // Single-select (maxTargets===1, incl. the direct-attack

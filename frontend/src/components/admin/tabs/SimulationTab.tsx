@@ -267,10 +267,10 @@ const SimulationTab: React.FC = () => {
                   onClick={() => toggleDeckSelection(deck.name)}
                 >
                   <div className="font-semibold">{deck.name}</div>
-                  <div className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+                  <div className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                     {deck.description}
                   </div>
-                  <div className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+                  <div className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                     {deck.cards.join(', ')}
                   </div>
                 </div>
@@ -333,7 +333,7 @@ const SimulationTab: React.FC = () => {
               const exceedsLimit = totalGames > MAX_GAMES;
 
               return (
-                <div className="text-sm" style={{ marginTop: '4px' }}>
+                <div className="text-sm" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                   {numDecks >= 1 && (
                     <>
                       <span className="text-[var(--ink-faint)]">
@@ -532,7 +532,7 @@ const SimulationTab: React.FC = () => {
                 </div>
                 <div className="text-xs text-[var(--ink-faint)] mt-1">Note: Player 1 always goes first (receives 2 Charge on turn 1 instead of 4)</div>
               </div>
-              <div style={{ marginTop: '8px' }}>Games: {selectedSimulation.completed_games}/{selectedSimulation.total_games}</div>
+              <div style={{ marginTop: 'var(--spacing-component-xs)' }}>Games: {selectedSimulation.completed_games}/{selectedSimulation.total_games}</div>
               {selectedSimulation.aggregate && (
                 <div className="bg-black/20/50 rounded p-2 mt-2">
                   <div className="text-xs text-[var(--ink-muted)]">

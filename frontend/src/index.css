@@ -41,6 +41,7 @@
 
   /* Component Spacing Standards */
   /* Use these for consistent padding/spacing across all UI components */
+  --spacing-component-2xs: 4px;  /* 0.25rem - Hairline spacing (label to value, badges) */
   --spacing-component-xs: 8px;   /* 0.5rem - Tight spacing (buttons, small cards) */
   --spacing-component-sm: 12px;  /* 0.75rem - Compact spacing (mobile cards) */
   --spacing-component-md: 16px;  /* 1rem - Standard spacing (most components) */

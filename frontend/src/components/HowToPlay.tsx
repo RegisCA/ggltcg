@@ -165,7 +165,7 @@ const BulletList: React.FC<{ items: string[] }> = ({ items }) => (
     }}
   >
     {items.map((item, i) => (
-      <li key={i} style={{ marginBottom: '4px' }}>{item}</li>
+      <li key={i} style={{ marginBottom: 'var(--spacing-component-2xs)' }}>{item}</li>
     ))}
   </ul>
 );

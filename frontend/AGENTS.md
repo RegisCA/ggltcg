@@ -51,6 +51,7 @@ Defined in `frontend/src/index.css`:
 
 ```css
 @theme {
+  --spacing-component-2xs: 4px;  /* Hairline spacing: label to value, badges */
   --spacing-component-xs: 8px;   /* Tight spacing within components */
   --spacing-component-sm: 12px;  /* Standard component padding */
   --spacing-component-md: 16px;  /* Default content spacing */
@@ -89,7 +90,7 @@ Defined in `frontend/src/index.css`:
 <div style={{ gap: '12px' }}>
 ```
 
-**Exceptions**: NONE. All spacing uses design tokens.
+`npm run lint` rejects any `padding`, `margin` or `gap` in an inline style that uses a px value with a matching token (4, 8, 12, 16, 24, 32px). In-between sizes such as `6px` or `10px` have no token and are allowed for fine detail, mostly on cards, the message log and the target modal.
 
 ---
 

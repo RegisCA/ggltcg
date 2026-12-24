@@ -99,25 +99,25 @@ const AdminApp: React.FC = () => {
         {summary && (
           <div className="grid grid-cols-2 md:grid-cols-4" style={{ gap: 'var(--spacing-component-sm)', marginBottom: 'var(--spacing-component-lg)' }}>
             <button className={statCardClass} style={{ padding: 'var(--spacing-component-md)' }} onClick={() => setActiveTab('users')}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>Total Users</h3>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>Total Users</h3>
               <p className="text-2xl font-bold">{summary.users.total}</p>
             </button>
             <button className={statCardClass} style={{ padding: 'var(--spacing-component-md)' }} onClick={() => setActiveTab('games')}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>Games</h3>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>Games</h3>
               <p className="text-2xl font-bold">{summary.games.total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {summary.games.active} active · {summary.games.completed} completed
               </p>
             </button>
             <button className={statCardClass} style={{ padding: 'var(--spacing-component-md)' }} onClick={() => setActiveTab('ai-logs')}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>AI Logs</h3>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>AI Logs</h3>
               <p className="text-2xl font-bold">{summary.ai_logs.total}</p>
-              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: '4px' }}>
+              <p className="text-xs text-[var(--ink-faint)]" style={{ marginTop: 'var(--spacing-component-2xs)' }}>
                 {summary.ai_logs.recent_1h} in last hour
               </p>
             </button>
             <button className={statCardClass} style={{ padding: 'var(--spacing-component-md)' }} onClick={() => setActiveTab('playbacks')}>
-              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: '4px' }}>Playbacks</h3>
+              <h3 className="text-[var(--ink-faint)] text-xs" style={{ marginBottom: 'var(--spacing-component-2xs)' }}>Playbacks</h3>
               <p className="text-2xl font-bold">{summary.playbacks.total}</p>
             </button>
           </div>

@@ -37,6 +37,7 @@ interface PlayCardRequest {
 
 | Token | Value | Use |
 |-------|-------|-----|
+| `--spacing-component-2xs` | 4px | Hairline spacing |
 | `--spacing-component-xs` | 8px | Tight spacing |
 | `--spacing-component-sm` | 12px | Component padding |
 | `--spacing-component-md` | 16px | Default spacing |

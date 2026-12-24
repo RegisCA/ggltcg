@@ -359,8 +359,8 @@ export function GameBoard({ gameId, humanPlayerId, aiPlayerId, onGameEnd }: Game
           style={{
             display: 'flex',
             alignItems: 'stretch',
-            gap: '8px',
-            padding: '14px 12px 8px',
+            gap: 'var(--spacing-component-xs)',
+            padding: '14px var(--spacing-component-sm) var(--spacing-component-xs)',
             background: 'var(--desk-top)',
           }}
         >
